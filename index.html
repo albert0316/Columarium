@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Oak Columbarium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500&family=Special+Elite&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh;background:#09090e;color:#c0c0d0;font-family:'Rajdhani',sans-serif}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:#003d3b}::-webkit-scrollbar-track{background:transparent}
+
+/* layout */
+.wall-header{text-align:center;padding:50px 20px 34px;border-bottom:1px solid #1e1e30;position:relative}
+.top-line{position:absolute;top:0;left:0;right:0}
+.top-line-1{height:2px;background:linear-gradient(90deg,transparent,#00fff7,transparent)}
+.top-line-2{height:1px;background:linear-gradient(90deg,transparent,#00b8b244,transparent);margin-top:3px}
+.site-title{font-family:'Orbitron',monospace;font-weight:700;color:#00fff7;letter-spacing:4px;line-height:1.15;
+  font-size:clamp(17px,4.5vw,38px);
+  text-shadow:0 0 20px rgba(0,255,247,0.45),0 0 50px rgba(0,255,247,0.12);
+  animation:hflicker 9s infinite}
+@keyframes hflicker{0%,86%,88%,90%,100%{opacity:1}87%,89%{opacity:.5}}
+.in-memoriam{font-family:'Share Tech Mono',monospace;font-size:10px;color:#c8a84a;letter-spacing:6px;margin-bottom:20px;
+  text-shadow:0 0 10px rgba(200,168,74,.25)}
+.quote{font-family:'Noto Sans KR',sans-serif;color:#555568;font-size:13px;max-width:480px;margin:0 auto 22px;
+  line-height:1.9;font-weight:300;white-space:pre-line}
+.niche-count{font-family:'Share Tech Mono';font-size:9px;color:#28283a;letter-spacing:3px}
+.warning-box{display:inline-block;border:1px solid #28283a;padding:7px 18px;
+  font-family:'Share Tech Mono';font-size:9px;color:#28283a;letter-spacing:2px}
+.lang-switcher{position:absolute;top:18px;right:18px;display:flex;gap:4px;z-index:10}
+.lang-btn{font-family:'Share Tech Mono';font-size:11px;background:transparent;border:1px solid #1e1e30;
+  color:#555568;cursor:pointer;padding:7px 12px;transition:all .18s;letter-spacing:1px}
+.lang-btn:hover{border-color:#00b8b2;color:#c0c0d0}
+.lang-btn.active{border-color:#00fff7;color:#00fff7;background:rgba(0,255,247,0.05)}
+
+/* main */
+main{max-width:1100px;margin:0 auto;padding:36px 18px 60px}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.filter-tab{font-family:'Share Tech Mono';font-size:10px;letter-spacing:2px;padding:9px 14px;
+  background:transparent;border:1px solid #1e1e30;color:#555568;cursor:pointer;
+  transition:all .18s;text-transform:uppercase;white-space:nowrap}
+.filter-tab:hover{border-color:#00b8b2;color:#c0c0d0}
+.filter-tab.active{background:rgba(0,255,247,0.05)}
+.btn-primary{font-family:'Orbitron';font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;font-size:11px;background:transparent;border:1px solid #00b8b2;
+  color:#00b8b2;padding:11px 22px;transition:all .18s}
+.btn-primary:hover{border-color:#00fff7;color:#00fff7;box-shadow:0 0 16px rgba(0,255,247,.15)}
+
+/* grid */
+.wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:3px;padding:3px;background:#05050a;border:2px solid #12121e;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.7)}
+.niche{
+  background:linear-gradient(150deg,#1a1a28 0%,#101018 100%);
+  border:1px solid #1e1e30;position:relative;cursor:pointer;
+  transition:border-color .22s,box-shadow .22s,background .22s;
+  overflow:hidden;padding:19px 17px}
+.niche::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,0.022),transparent 60%)}
+.niche:hover{border-color:#00b8b2;
+  box-shadow:0 0 16px rgba(0,255,247,.07),inset 0 0 12px rgba(0,255,247,.025);
+  background:linear-gradient(150deg,#1e1e2e 0%,#131320 100%)}
+.niche.off-world:hover{border-color:#a888d888;box-shadow:0 0 16px rgba(168,136,216,.08)}
+.niche-idx{position:absolute;top:7px;right:8px;font-family:'Share Tech Mono';font-size:8px;color:#28283a}
+.niche-tag{font-family:'Share Tech Mono';font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.niche-name{font-family:'Orbitron';font-weight:600;color:#c0c0d0;letter-spacing:1.5px;
+  text-transform:uppercase;line-height:1.2;font-size:clamp(12px,1.7vw,14px);margin-bottom:5px}
+.niche-dates{font-family:'Share Tech Mono';color:#555568;font-size:11px;letter-spacing:3px;margin-bottom:10px}
+.niche-divider{height:1px;background:linear-gradient(90deg,transparent,#003d3b,transparent);margin-bottom:10px}
+.niche-drinks{margin-bottom:8px;font-family:'Share Tech Mono';font-size:10px;color:#00b8b2;letter-spacing:1px}
+.niche-epitaph{font-family:'Noto Sans KR',sans-serif;color:#555568;font-size:11px;line-height:1.6;font-weight:300;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.niche-view{position:absolute;bottom:7px;right:8px;font-family:'Share Tech Mono';font-size:8px;display:none}
+.niche:hover .niche-view{display:block}
+.empty-state{padding:80px 20px;text-align:center;font-family:'Noto Sans KR',sans-serif;font-size:14px;
+  color:#555568;font-weight:300;border:1px dashed #1e1e30}
+.footer{margin-top:42px;text-align:center;padding:18px 0}
+.footer-line{height:1px;background:linear-gradient(90deg,transparent,#003d3b,transparent);margin-bottom:16px}
+.footer-text{font-family:'Share Tech Mono';font-size:9px;color:#28283a;letter-spacing:3px;line-height:2.2}
+
+/* modal */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.87);z-index:1000;
+  display:grid;place-items:center;padding:16px;overflow:hidden}
+.modal-panel{width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow-y:auto;
+  background:linear-gradient(150deg,#131320 0%,#0d0d18 100%);
+  border:1px solid #1e1e30;position:relative;padding:30px 26px;
+  animation:mup .25s ease}
+.modal-panel.wide{max-width:460px}
+@keyframes mup{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-panel::-webkit-scrollbar{width:3px}
+.modal-panel::-webkit-scrollbar-thumb{background:#003d3b}
+.corner{position:absolute;width:14px;height:14px}
+.corner.tl{top:0;left:0;border-top:1px solid;border-left:1px solid}
+.corner.tr{top:0;right:0;border-top:1px solid;border-right:1px solid}
+.corner.bl{bottom:0;left:0;border-bottom:1px solid;border-left:1px solid}
+.corner.br{bottom:0;right:0;border-bottom:1px solid;border-right:1px solid}
+.modal-topbar{position:absolute;top:0;left:0;right:0;height:2px}
+.modal-candle{text-align:center;margin-bottom:16px}
+.modal-tag{text-align:center;margin-bottom:6px;font-family:'Share Tech Mono';font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.modal-name{font-family:'Orbitron';font-weight:700;font-size:clamp(14px,3.5vw,20px);
+  text-align:center;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.modal-dates{text-align:center;font-family:'Share Tech Mono';font-size:12px;color:#555568;letter-spacing:4px;margin-bottom:4px}
+.modal-age{text-align:center;font-family:'Share Tech Mono';font-size:10px;color:#28283a;letter-spacing:3px;margin-bottom:22px}
+.modal-divider{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.modal-divider-line{flex:1;height:1px}
+.modal-divider-star{font-size:11px}
+.tribute-box{text-align:center;margin-bottom:20px;padding:16px 20px;position:relative}
+.tribute-label{position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  padding:0 10px;font-family:'Share Tech Mono';font-size:8px;color:#28283a;letter-spacing:3px;white-space:nowrap}
+.tribute-icon{font-size:26px;margin-bottom:4px}
+.tribute-count{font-family:'Orbitron';font-size:18px;font-weight:700;color:#c0c0d0;margin-bottom:4px}
+.tribute-text{font-family:'Noto Sans KR',sans-serif;font-size:11px;color:#555568;font-weight:300;letter-spacing:0}
+.epitaph-box{background:#06060a;border:1px solid #1e1e30;padding:18px 20px;margin-bottom:20px;position:relative}
+.epitaph-label{position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+  background:#0d0d18;padding:0 10px;font-family:'Share Tech Mono';font-size:8px;color:#28283a;letter-spacing:3px;white-space:nowrap}
+.epitaph-text{font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.85;color:#c0c0d0;font-weight:300;text-align:center}
+
+/* action buttons */
+.action-row{display:flex;gap:8px;position:relative}
+.btn-action{font-family:'Orbitron';font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;font-size:10px;padding:11px;transition:all .18s;position:relative;overflow:hidden;flex:1}
+.btn-drink{background:rgba(0,255,247,.05);border:1px solid #00b8b2;color:#00fff7;box-shadow:0 0 10px rgba(0,255,247,.09)}
+.btn-drink:hover{background:rgba(0,255,247,.09)}
+.btn-share{background:transparent;border:1px solid #7a6030;color:#7a6030}
+.btn-share:hover,.btn-share.open{border-color:#c8a84a;color:#c8a84a;background:rgba(200,168,74,.08)}
+.btn-close{background:transparent;border:1px solid #1e1e30;color:#555568}
+.btn-close:hover{border-color:#00b8b2;color:#00b8b2}
+.btn-drank{flex:1;display:flex;align-items:center;justify-content:center;
+  border:1px solid #1e1e30;color:#28283a;font-family:'Share Tech Mono';font-size:9px;letter-spacing:1px;padding:11px}
+
+/* share dropdown */
+.share-dropdown{position:absolute;bottom:calc(100% + 8px);left:0;right:0;z-index:10;
+  background:linear-gradient(150deg,#1a1a28 0%,#0d0d18 100%);
+  border:1px solid #7a6030;box-shadow:0 0 24px rgba(200,168,74,.15),0 -4px 16px rgba(0,0,0,.5);
+  padding:6px;animation:mup .2s ease}
+.share-dropdown-title{font-family:'Share Tech Mono';font-size:9px;color:#28283a;letter-spacing:2px;
+  text-align:center;padding:6px 4px 8px;border-bottom:1px solid #1e1e30;margin-bottom:4px}
+.share-item{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:none;
+  color:#c0c0d0;padding:11px 12px;cursor:pointer;font-family:'Share Tech Mono';
+  font-size:11px;letter-spacing:1px;transition:background .15s;text-align:left}
+.share-item:hover{background:rgba(255,255,255,.04)}
+.share-item-icon{font-size:14px;width:18px;text-align:center}
+.share-feedback{text-align:center;padding:6px;font-family:'Share Tech Mono';font-size:10px;
+  color:#44cc44;letter-spacing:1px;border-top:1px solid #1e1e30;margin-top:4px}
+
+/* form */
+.form-title{font-family:'Orbitron';font-weight:700;font-size:12px;color:#00fff7;letter-spacing:3px;
+  text-align:center;margin-bottom:6px;text-transform:uppercase;text-shadow:0 0 12px rgba(0,255,247,.28)}
+.form-sub{font-family:'Noto Sans KR',sans-serif;font-size:12px;color:#28283a;text-align:center;font-weight:300;margin-bottom:24px}
+.form-label{font-family:'Share Tech Mono';font-size:9px;color:#555568;letter-spacing:3px;display:block;margin-bottom:6px}
+.form-input{background:#06060a;border:1px solid #1e1e30;color:#c0c0d0;
+  font-family:'Rajdhani';font-size:15px;outline:none;
+  transition:border-color .2s,box-shadow .2s;width:100%;padding:10px 14px}
+.form-input:focus{border-color:#00b8b2;box-shadow:0 0 10px rgba(0,255,247,.09)}
+.form-input::placeholder{color:#28283a}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.form-group{margin-bottom:14px}
+.form-err{font-family:'Share Tech Mono';font-size:10px;color:#cc4444;letter-spacing:1px;margin-top:4px}
+.form-hint{font-family:'Share Tech Mono';font-size:9px;color:#28283a;margin-bottom:20px;letter-spacing:1px}
+.form-char{font-family:'Share Tech Mono';font-size:9px;color:#28283a;text-align:right;margin-top:4px}
+.btn-cancel{background:transparent;border:1px solid #1e1e30;color:#555568}
+.btn-cancel:hover{border-color:#555568;color:#c0c0d0}
+.btn-engrave{background:rgba(0,255,247,.05);border:1px solid #00b8b2;color:#00fff7;box-shadow:0 0 10px rgba(0,255,247,.09)}
+.btn-engrave:hover{background:rgba(0,255,247,.09)}
+.btn-form{font-family:'Orbitron';font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;font-size:11px;padding:12px;transition:all .18s;flex:1}
+
+/* success */
+.success{text-align:center;padding:44px 0}
+.success-icon{margin-bottom:14px;display:block}
+.success-title{font-family:'Orbitron';font-size:13px;color:#c8a84a;letter-spacing:3px;margin-bottom:8px}
+.success-sub{font-family:'Noto Sans KR',sans-serif;font-size:13px;color:#555568;font-weight:300}
+
+/* scanlines + vignette */
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.045) 3px,rgba(0,0,0,.045) 4px)}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.7) 100%)}
+
+/* candle svg */
+.candle-svg{display:block;margin:0 auto}
+
+/* 검색창 */
+.search-wrap{position:relative;flex:1;min-width:200px;max-width:320px}
+.search-input{
+  width:100%;background:#06060a;border:1px solid #1e1e30;
+  color:#c0c0d0;font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:1px;outline:none;
+  padding:9px 36px 9px 14px;transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{border-color:#00b8b2;box-shadow:0 0 10px rgba(0,255,247,.09);}
+.search-input::placeholder{color:#28283a;}
+.search-clear{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:#555568;cursor:pointer;
+  font-size:14px;line-height:1;padding:2px;display:none;
+}
+.search-clear:hover{color:#c0c0d0;}
+.search-result-count{
+  font-family:'Share Tech Mono';font-size:9px;color:#28283a;
+  letter-spacing:2px;margin-bottom:14px;
+}
+
+/* 맨 위로 버튼 */
+#scroll-top-btn{
+  position:fixed;bottom:28px;right:24px;z-index:9000;
+  width:44px;height:44px;
+  background:#09090e;
+  border:1px solid #1e1e30;
+  color:#555568;
+  font-family:'Share Tech Mono',monospace;
+  font-size:16px;
+  cursor:pointer;
+  transition:all .2s;
+  opacity:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+}
+#scroll-top-btn.visible{opacity:1;pointer-events:auto}
+#scroll-top-btn:hover{border-color:#00b8b2;color:#00fff7;box-shadow:0 0 12px rgba(0,255,247,.2)}
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+<button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑</button>
+<div class="vignette"></div>
+
+<!-- HEADER -->
+<header class="wall-header" id="header">
+  <div class="top-line"><div class="top-line-1"></div><div class="top-line-2"></div></div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('KO')">🇰🇷 한국어</button>
+    <button class="lang-btn" onclick="setLang('EN')">🇺🇸 English</button>
+    <button class="lang-btn" onclick="setLang('JA')">🇯🇵 日本語</button>
+  </div>
+  <div style="font-family:'Share Tech Mono';font-size:10px;color:#28283a;letter-spacing:5px;margin-bottom:16px" id="hdr-subtitle"></div>
+  <h1 class="site-title">NORTH OAK COLUMBARIUM</h1>
+  <div class="in-memoriam">◆ IN MEMORIAM ◆</div>
+  <p class="quote" id="hdr-quote"></p>
+  <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px">
+    <div style="height:1px;width:44px;background:linear-gradient(90deg,transparent,#003d3b)"></div>
+    <span class="niche-count" id="hdr-count"></span>
+    <div style="height:1px;width:44px;background:linear-gradient(90deg,#003d3b,transparent)"></div>
+  </div>
+  <div class="warning-box" id="hdr-warning"></div>
+</header>
+
+<!-- MAIN -->
+<main>
+  <div class="controls">
+    <div class="filter-tabs" id="filter-tabs"></div>
+    <div class="search-wrap">
+      <input class="search-input" id="search-input" type="text" placeholder="Search..." oninput="handleSearch(this.value)" autocomplete="off">
+      <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+    </div>
+    <button class="btn-primary" id="btn-register" onclick="openForm()"></button>
+  </div>
+  <div id="viewing-label" style="font-family:'Share Tech Mono';font-size:10px;color:#28283a;letter-spacing:3px;margin-bottom:14px;display:none"></div>
+  <div id="search-result-count" class="search-result-count" style="display:none"></div>
+  <div class="wall-grid" id="wall-grid"></div>
+  <div class="footer">
+    <div class="footer-line"></div>
+    <p class="footer-text" id="footer-text"></p>
+  </div>
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal" style="display:none" onclick="handleOverlayClick(event)">
+  <div class="modal-panel" onclick="event.stopPropagation()" id="detail-panel">
+    <div class="corner tl" id="dc-tl"></div>
+    <div class="corner tr" id="dc-tr"></div>
+    <div class="corner bl" id="dc-bl"></div>
+    <div class="corner br" id="dc-br"></div>
+    <div class="modal-topbar" id="detail-topbar"></div>
+    <div class="modal-candle">
+      <svg class="candle-svg" width="20" height="36" viewBox="0 0 24 44" fill="none">
+        <ellipse cx="12" cy="9" rx="5" ry="6" fill="rgba(200,168,74,0.10)"/>
+        <path d="M12 3 C10.5 5.5 9.5 8 11 11 C11.5 12 12.5 12 13 11 C14.5 8 13.5 5.5 12 3Z" fill="#d4a030" opacity="0.9"/>
+        <path d="M12 5 C11.2 7 10.8 9.5 12 11 C12.3 11.5 12.7 11 13 10 C13.8 8 13 6 12 5Z" fill="#fff0b0" opacity="0.55"/>
+        <line x1="12" y1="12" x2="12" y2="14" stroke="#444" stroke-width="0.8"/>
+        <rect x="8" y="14" width="8" height="22" rx="0.5" fill="#1e1a12"/>
+        <rect x="8" y="14" width="8" height="3" rx="0.5" fill="#2c2616"/>
+      </svg>
+    </div>
+    <div class="modal-tag" id="detail-tag"></div>
+    <div class="modal-name" id="detail-name"></div>
+    <div class="modal-dates" id="detail-dates"></div>
+    <div class="modal-age" id="detail-age"></div>
+    <div class="modal-divider">
+      <div class="modal-divider-line" id="detail-div-l"></div>
+      <span class="modal-divider-star" id="detail-div-star">✦</span>
+      <div class="modal-divider-line" id="detail-div-r"></div>
+    </div>
+    <div class="tribute-box" id="tribute-box" style="display:none">
+      <div class="tribute-label" id="tribute-label" style="background:#0d0d18"></div>
+      <div class="tribute-icon">🍻</div>
+      <div class="tribute-count" id="tribute-count"></div>
+      <div class="tribute-text" id="tribute-text"></div>
+    </div>
+    <div class="epitaph-box">
+      <div class="epitaph-label" id="epitaph-label"></div>
+      <p class="epitaph-text" id="detail-epitaph"></p>
+    </div>
+    <!-- action row -->
+    <div class="action-row" id="action-row">
+      <div id="drink-slot"></div>
+      <button class="btn-action btn-share" id="btn-share-toggle" onclick="toggleShareMenu()">↗ <span id="share-btn-label"></span></button>
+      <button class="btn-action btn-close" onclick="closeDetail()">✕</button>
+      <!-- share dropdown -->
+      <div class="share-dropdown" id="share-dropdown" style="display:none">
+        <div class="share-dropdown-title" id="share-via-label"></div>
+        <button class="share-item" onclick="doShareX()">
+          <span class="share-item-icon">𝕏</span><span id="share-x-label"></span>
+        </button>
+        <button class="share-item" onclick="doCopyText()">
+          <span class="share-item-icon">📋</span><span id="share-copy-label"></span>
+        </button>
+        <button class="share-item" onclick="doCopyLink()">
+          <span class="share-item-icon">🔗</span><span id="share-link-label"></span>
+        </button>
+        <button class="share-item" onclick="doSaveImage()" id="share-save-btn">
+          <span class="share-item-icon">🖼</span><span id="share-save-label"></span>
+        </button>
+        <div class="share-feedback" id="share-feedback" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM MODAL -->
+<div class="modal-overlay" id="form-modal" style="display:none" onclick="closeForm()">
+  <div class="modal-panel wide" onclick="event.stopPropagation()">
+    <div class="corner tl" style="border-color:#00b8b2"></div>
+    <div class="corner tr" style="border-color:#00b8b2"></div>
+    <div class="corner bl" style="border-color:#00b8b2"></div>
+    <div class="corner br" style="border-color:#00b8b2"></div>
+    <div class="modal-topbar" style="background:linear-gradient(90deg,transparent,#00fff7,transparent)"></div>
+    <div id="form-content"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   i18n
+══════════════════════════════════════════════════════════ */
+const I18N = {
+  KO:{
+    flag:'🇰🇷',label:'한국어',
+    subtitle:'NIGHT CITY // WESTBROOK // NORTH OAK',
+    quote:'"나이트 시티는 결코 죽은 자를 잊지 않는다.\n이 벽 안에, 그들의 이름은 영원히 새겨진다."',
+    niches_count:n=>`${n}개의 추모 등록됨`,
+    warning:'⚠ 아라사카 보안 경보 활성 · 양초 금지 · 스프레이 금지 · 위반자는 처벌받습니다',
+    filter_all:'전체',filter_ingame:'인게임',filter_offworld:'오프월드',filter_user:'등록됨',
+    register:'+ 추모 등록',viewing:(l,n)=>`▸ 현재 보기: ${l} (${n}건)`,
+    empty:'이 구역에는 아직 등록된 추모가 없습니다.',
+    last_words:'마지막 말',tributes:'추모 술잔',
+    drinks_label:(n,name)=>`${n.toLocaleString()}명이 들이켰습니다`,
+    already_drank:'🍺 이미 마셨습니다',drink_btn:'🍻 한잔 들이켜기',close:'닫기',
+    modal_title:'새 추모 등록',modal_sub:'모든 정보는 석판에 영구적으로 새겨집니다',
+    label_name:'이름 / 콜사인',label_born:'출생년도',label_died:'사망년도',label_epitaph:'유언 / 마지막 말',
+    ph_name:'이름 또는 콜사인...',ph_born:'2040',ph_died:'2077',ph_epitaph:'석판에 새길 마지막 말을 남겨주세요...',
+    cancel:'취소',engrave:'석판에 새기기',hint:'* 출생/사망년도는 선택사항입니다',
+    registered_title:'추모 등록 완료',registered_sub:'나이트 시티가 영원히 기억할 것입니다.',
+    err_name:'이름을 입력해주세요',err_born:'올바른 출생년도',err_died:'올바른 사망년도',err_died2:'사망년도 > 출생년도',err_epitaph:'유언을 입력해주세요',
+    share_btn:'공유하기',share_via:'어디로 공유할까요?',share_x:'X에 공유',
+    share_copy:'텍스트 복사',share_link:'링크 복사',share_save:'사진으로 저장',
+    saving:'저장 중...',copied:'✓ 복사됨',saved:'✓ 저장 완료',
+    aged:n=>`향년 ${n}세`,
+    share_text:(name,epitaph,drinks)=>`Night City never forgets.\n\n"${name}"\n"${epitaph}"\n\n🍻 ${drinks.toLocaleString()}명이 들이켰습니다\n\n— North Oak Columbarium`,
+    footer1:'TOMBSTONE PRESERVERS · NIGHT CITY COUNCIL · EST. 2040',
+    footer2:'CREMAINS INTERRED PER MUNICIPAL CODE 77-A · NORTH OAK · WESTBROOK',
+  },
+  EN:{
+    flag:'🇺🇸',label:'English',
+    subtitle:'NIGHT CITY // WESTBROOK // NORTH OAK',
+    quote:'"Night City never forgets the dead.\nWithin these walls, their names are engraved for eternity."',
+    niches_count:n=>`${n} niches registered`,
+    warning:'⚠ ARASAKA SECURITY ACTIVE · NO CANDLES · NO SPRAY PAINT · VIOLATORS WILL BE PROSECUTED',
+    filter_all:'ALL',filter_ingame:'IN-GAME',filter_offworld:'OFF-WORLD',filter_user:'REGISTERED',
+    register:'+ REGISTER NICHE',viewing:(l,n)=>`▸ VIEWING: ${l} (${n} entries)`,
+    empty:'No memorials registered in this section yet.',
+    last_words:'LAST WORDS',tributes:'TRIBUTES',
+    drinks_label:(n,name)=>`gave a toast to ${name}`,
+    already_drank:'🍺 ALREADY DRANK',drink_btn:'🍻 RAISE A GLASS',close:'CLOSE',
+    modal_title:'REGISTER NEW NICHE',modal_sub:'All information will be permanently engraved on stone.',
+    label_name:'FULL NAME / HANDLE',label_born:'BORN',label_died:'DIED',label_epitaph:'EPITAPH / LAST WORDS',
+    ph_name:'Name or callsign...',ph_born:'2040',ph_died:'2077',ph_epitaph:'Leave your final words...',
+    cancel:'CANCEL',engrave:'ENGRAVE ON STONE',hint:'* Birth/death year is optional',
+    registered_title:'NICHE REGISTERED',registered_sub:'Night City will remember forever.',
+    err_name:'Please enter a name',err_born:'Valid birth year',err_died:'Valid death year',err_died2:'Death > Birth',err_epitaph:'Please enter an epitaph',
+    share_btn:'SHARE',share_via:'Share via?',share_x:'Post to X',
+    share_copy:'Copy Text',share_link:'Copy Link',share_save:'Save as Image',
+    saving:'Saving...',copied:'✓ COPIED',saved:'✓ SAVED',
+    aged:n=>`AGED ${n}`,
+    share_text:(name,epitaph,drinks)=>`Night City never forgets.\n\n"${name}"\n"${epitaph}"\n\n🍻 ${drinks.toLocaleString()} gave a toast to ${name}\n\n— North Oak Columbarium`,
+    footer1:'TOMBSTONE PRESERVERS · NIGHT CITY COUNCIL · EST. 2040',
+    footer2:'CREMAINS INTERRED PER MUNICIPAL CODE 77-A · NORTH OAK · WESTBROOK',
+  },
+  JA:{
+    flag:'🇯🇵',label:'日本語',
+    subtitle:'ナイトシティ // ウェストブルック // ノースオーク',
+    quote:'"ナイトシティは死者を決して忘れない。\nこの壁の中に、彼らの名前は永遠に刻まれる。"',
+    niches_count:n=>`${n}件の追悼が登録済み`,
+    warning:'⚠ アラサカセキュリティ警報 · 蝋燭禁止 · スプレー禁止 · 違反者は処罰されます',
+    filter_all:'すべて',filter_ingame:'ゲーム内',filter_offworld:'オフワールド',filter_user:'登録済み',
+    register:'+ 追悼を登録',viewing:(l,n)=>`▸ 表示中: ${l} (${n}件)`,
+    empty:'このセクションにはまだ追悼が登録されていません。',
+    last_words:'最後の言葉',tributes:'追悼の杯',
+    drinks_label:(n,name)=>`${n.toLocaleString()}人が杯を掲げた`,
+    already_drank:'🍺 既に飲みました',drink_btn:'🍻 一杯飲み干す',close:'閉じる',
+    modal_title:'新しい追悼を登録',modal_sub:'すべての情報は石板に永久に刻まれます',
+    label_name:'名前 / コールサイン',label_born:'生年',label_died:'没年',label_epitaph:'辞世 / 最後の言葉',
+    ph_name:'名前またはコールサイン...',ph_born:'2040',ph_died:'2077',ph_epitaph:'石板に刻む最後の言葉を...',
+    cancel:'キャンセル',engrave:'石板に刻む',hint:'* 生年/没年は任意です',
+    registered_title:'追悼登録完了',registered_sub:'ナイトシティが永遠に記憶します。',
+    err_name:'名前を入力してください',err_born:'正しい生年',err_died:'正しい没年',err_died2:'没年 > 生年',err_epitaph:'辞世を入力してください',
+    share_btn:'シェア',share_via:'共有先を選択',share_x:'Xに投稿',
+    share_copy:'テキストコピー',share_link:'リンクをコピー',share_save:'画像として保存',
+    saving:'保存中...',copied:'✓ コピーしました',saved:'✓ 保存完了',
+    aged:n=>`享年 ${n}歳`,
+    share_text:(name,epitaph,drinks)=>`ナイトシティは決して忘れない。\n\n"${name}"\n"${epitaph}"\n\n🍻 ${drinks.toLocaleString()}人が一杯飲み干しました\n\n— North Oak Columbarium`,
+    footer1:'TOMBSTONE PRESERVERS · NIGHT CITY COUNCIL · EST. 2040',
+    footer2:'CREMAINS INTERRED PER MUNICIPAL CODE 77-A · NORTH OAK · WESTBROOK',
+  }
+};
+
+/* ══════════════════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════════════════ */
+const TAG_COLORS={EDGERUNNER:'#00fff7',MERC:'#c8a84a',NETRUNNER:'#7ec8c8',CITIZEN:'#8a8a9a',CORPO:'#ff4444','OFF-WORLD':'#a888d8','IN-GAME':'#8a8a9a'};
+const STORAGE_KEY='cp2077-columbarium-v6';
+const DRANK_KEY='cp2077-drank-ids';
+
+const IN_GAME=[
+  // ── Edgerunners (Patch 2.0) ──
+  {id:'d1', name:'David Martinez',    born:2058,died:2076, epitaph:"You didn't take me to the moon, but you were there with me.",           tag:'EDGERUNNER',drinks:0},
+  {id:'d2', name:'Rebecca',           born:2057,died:2076, epitaph:"I regret not finishing our conversation.",                              tag:'EDGERUNNER',drinks:0},
+  {id:'d3', name:'Pilar, Dorio, Maine',born:null,died:null,epitaph:"You were the only family I ever had.",                                  tag:'EDGERUNNER',drinks:0},
+  {id:'d30',name:'Kiwi',              born:null, died:null, epitaph:"You taught me to never trust anyone in NC.",                           tag:'EDGERUNNER',drinks:0},
+  {id:'d31',name:'Julio',             born:null, died:null, epitaph:"He blew us away with his enthusiasm.",                                 tag:'EDGERUNNER',drinks:0},
+  {id:'d6', name:'Gloria Martinez',   born:2032,died:2076, epitaph:"You were right. David reached the top of Arasaka Tower.",              tag:'CITIZEN',   drinks:0},
+
+  // ── 항상 등장 (Always present) ──
+  {id:'d7', name:'Jackie Welles',     born:2054,died:2077, epitaph:"Good night, sweet prince.",                                             tag:'MERC',      drinks:1243},
+  {id:'d8', name:'Evelyn Parker',     born:2052,died:2077, epitaph:"She died valiantly fighting the system.",                              tag:'CITIZEN',   drinks:0},
+  {id:'d9', name:'Saburo Arasaka',    born:1939,died:2077, epitaph:"Founder of the Arasaka Corporation. A life forged in steel.",          tag:'CORPO',     drinks:0},
+  {id:'d10',name:'Lucius Rhyne',      born:2017,died:2077, epitaph:"A great man of the people.",                                           tag:'CITIZEN',   drinks:0},
+  {id:'d11',name:'Antonio Peralez',   born:2026,died:2077, epitaph:"Beloved friend and brother.",                                          tag:'CITIZEN',   drinks:0},
+  {id:'d33',name:'Caroline Jablonsky',born:null, died:null, epitaph:"Her spirit lives on in our hearts.",                                  tag:'CITIZEN',   drinks:0},
+  {id:'d12',name:'Andrew',            born:null, died:null, epitaph:"In loving memory of my best friend. You were a tortoise, but you listened like a person.", tag:'CITIZEN',drinks:0},
+  {id:'da1',name:'Andrew Weyland',    born:null, died:null, epitaph:"He tried to shape reality at a lethal cost.",                         tag:'CITIZEN',   drinks:0},
+  {id:'da2',name:'Alt Cunningham',    born:null, died:null, epitaph:"Never fade away.",                                                     tag:'NETRUNNER', drinks:0},
+  {id:'da3',name:'Adrienne "Hoseki" Meyer', born:null,died:null, epitaph:"This is how you live.",                                          tag:'MERC',      drinks:0},
+  {id:'da4',name:'Arthur Jenkins',    born:null, died:null, epitaph:"Committed to the corporation, loyal until the very end.",              tag:'CORPO',     drinks:0},
+  {id:'da5',name:'Dean Russell',      born:null, died:null, epitaph:"His friendship was an inspiration, his love a blessing.",              tag:'CITIZEN',   drinks:0},
+  {id:'da6',name:'Galina Valieva',    born:null, died:null, epitaph:"She fought for our country.",                                          tag:'CITIZEN',   drinks:0},
+  {id:'da7',name:'Jason Allberry',    born:null, died:null, epitaph:"Father, husband, brother, son. Soar high in cyberspace!",             tag:'CITIZEN',   drinks:0},
+  // Nick Ford → OFF_WORLD로 이동
+  {id:'da9',name:'Robert John Linder',born:null, died:null, epitaph:"A son of a bitch who never gave up. A legend among legends.",         tag:'MERC',      drinks:0},
+  {id:'daa',name:'Ryan "Adam" Webb',  born:null, died:null, epitaph:"I'M A ROCKERBOY",                                                     tag:'CITIZEN',   drinks:0},
+
+  // ── 조건부 등장 (Conditional) ──
+  {id:'db1',name:'Akai Kyōi',         born:null, died:null, epitaph:"She was as loyal and fierce as she was beautiful.",                   tag:'MERC',      drinks:0},
+  {id:'db2',name:'Alena "Alex" Xenakis',born:null,died:null,epitaph:"Not the retirement you dreamed of... but the kind that fate dealt. I hope you can forgive me. And thanks for everything.", tag:'MERC',drinks:0},
+  {id:'db3',name:'Anna Hamill',       born:null, died:null, epitaph:"She couldn't keep her mouth shut.",                                    tag:'MERC',      drinks:0},
+  {id:'db4',name:'Aoi Tsuki',         born:null, died:null, epitaph:"She shone as bright as the moon.",                                    tag:'CITIZEN',   drinks:0},
+  {id:'db5',name:'Beatrice Ellen Trieste',born:null,died:null,epitaph:"She finally outsmarted even herself.",                              tag:'NETRUNNER', drinks:0},
+  {id:'db6',name:'Big Pete',          born:null, died:null, epitaph:"His whole life he was down on his luck. Now he's just down.",         tag:'CITIZEN',   drinks:0},
+  {id:'db7',name:'Bill Jablonsky',    born:null, died:null, epitaph:"Out of the somber darkness. Aurora announces the dawn.",              tag:'CITIZEN',   drinks:0},
+  {id:'db8',name:'Blake Croyle',      born:null, died:null, epitaph:"He died doing what he loved.",                                        tag:'MERC',      drinks:0},
+  {id:'db9',name:'Brendan',           born:null, died:null, epitaph:"The nicest guy in Night City.",                                       tag:'CITIZEN',   drinks:0},
+  {id:'dba',name:'Buck Arnold',       born:null, died:null, epitaph:"Make ready my hands for war, my fingers for battle.",                 tag:'MERC',      drinks:0},
+  {id:'dbb',name:'"Brick"',           born:null, died:null, epitaph:"He left behind more friends than enemies.",                           tag:'MERC',      drinks:0},
+  {id:'dbc',name:'Crispin Weyland',   born:null, died:null, epitaph:"He was his father's son.",                                            tag:'CITIZEN',   drinks:0},
+  {id:'dbd',name:'Darrell Zhou',      born:null, died:null, epitaph:"A beloved brother.",                                                  tag:'CITIZEN',   drinks:0},
+  {id:'dbe',name:'Dum Dum',           born:null, died:null, epitaph:"He gave you a huff when no one else would.",                         tag:'MERC',      drinks:0},
+  {id:'dbf',name:'Finn Gerstatt',     born:null, died:null, epitaph:"He helped many and asked for little.",                               tag:'CITIZEN',   drinks:0},
+  {id:'dbg',name:'Frank Nostra',      born:null, died:null, epitaph:"He died like he lived - wearing a tie.",                              tag:'CORPO',     drinks:0},
+  {id:'dbh',name:'Gerald Winkler',    born:null, died:null, epitaph:"He knew too much, so THEY dealt with him.",                          tag:'CITIZEN',   drinks:0},
+  {id:'dbi',name:'Gustavo Orta',      born:null, died:null, epitaph:"To walk away and live, or to stay and die?",                         tag:'MERC',      drinks:0},
+  {id:'dbj',name:'Jack Mausser',      born:null, died:null, epitaph:"Give them hell down there. You were rat-shit crazy, but solid.",      tag:'MERC',      drinks:0},
+  {id:'dbk',name:'Jae-Hyun Lee',      born:null, died:null, epitaph:"In pain he found a recipe for happiness.",                           tag:'CITIZEN',   drinks:0},
+  {id:'dbl',name:'Jason Wildriver',   born:null, died:null, epitaph:"A true son of Night City.",                                           tag:'CITIZEN',   drinks:0},
+  {id:'dbm',name:'Jeremiah Grayson',  born:null, died:null, epitaph:"He that sows the wind reaps the storm.",                             tag:'MERC',      drinks:0},
+  {id:'dbn',name:'Jesse Johnson',     born:null, died:null, epitaph:"It's a hard life.",                                                   tag:'CITIZEN',   drinks:0},
+  {id:'dbo',name:'Joanne Koch',       born:null, died:null, epitaph:"An accomplished researcher, mentor and explorer.",                    tag:'CORPO',     drinks:0},
+  {id:'dbp',name:'José Luis',         born:null, died:null, epitaph:"Here lies José Luis. Son, we miss you. - Father",                   tag:'CITIZEN',   drinks:0},
+  {id:'dbq',name:'Joshua Stephenson', born:null, died:null, epitaph:"He fought hard until the very end.",                                  tag:'CITIZEN',   drinks:0},
+  {id:'dbr',name:'Jotaro Shobo',      born:null, died:null, epitaph:"He had his head screwed on right. Then he lost it.",                 tag:'CITIZEN',   drinks:0},
+  {id:'dbs',name:'Karubo Bairei',     born:null, died:null, epitaph:"Rest in peace.",                                                      tag:'CITIZEN',   drinks:0},
+  {id:'dbt',name:'Kirk Sawyer',       born:null, died:null, epitaph:"Entrepreneur and philanthropist.",                                    tag:'CITIZEN',   drinks:0},
+  {id:'dbu',name:'Leonard Swedenborg-Riviera',born:null,died:null,epitaph:"His silencing will not be in vain.",                           tag:'CITIZEN',   drinks:0},
+  {id:'dbv',name:'Logan Garcia',      born:null, died:null, epitaph:"KO the devil - first round.",                                         tag:'CITIZEN',   drinks:0},
+  {id:'dbw',name:'Maiko Maeda',       born:null, died:null, epitaph:"Per aspera ad astra.",                                                tag:'CITIZEN',   drinks:0},
+  {id:'dbx',name:'Ofelia Sirawian',   born:null, died:null, epitaph:"A woman like no other.",                                              tag:'MERC',      drinks:0},
+  {id:'dby',name:'Oswald Forrest',    born:null, died:null, epitaph:"He thought he could get away with anything.",                        tag:'CITIZEN',   drinks:0},
+  {id:'dbz',name:'Ozob Bozo',         born:null, died:null, epitaph:"We live in a society.",                                               tag:'CITIZEN',   drinks:0},
+  {id:'dc1',name:'Peter Sampson',     born:null, died:null, epitaph:"He loved his car.",                                                   tag:'CITIZEN',   drinks:0},
+  {id:'dc2',name:'Randy Kutcher',     born:null, died:null, epitaph:"O, how briefly you lent us the gift of your life.",                  tag:'CITIZEN',   drinks:0},
+  {id:'dc3',name:'Rebeca Price',      born:null, died:null, epitaph:"Life without risk isn't a life worth living.",                       tag:'MERC',      drinks:0},
+  {id:'dc4',name:'Rhino',             born:null, died:null, epitaph:"Tough on the outside, sweet on the inside.",                         tag:'MERC',      drinks:0},
+  {id:'dc5',name:'River Ward',        born:null, died:null, epitaph:"Until we meet again.",                                                tag:'CITIZEN',   drinks:0},
+  {id:'dc6',name:'Rogue Amendiares',  born:null, died:null, epitaph:"Queen of The Afterlife.",                                             tag:'MERC',      drinks:0},
+  {id:'dc7',name:'Ruby Barrett',      born:null, died:null, epitaph:"She lived life to the fullest.",                                      tag:'CITIZEN',   drinks:0},
+  {id:'dc8',name:'"Royce"',           born:null, died:null, epitaph:"A great leader and a friend.",                                        tag:'MERC',      drinks:0},
+  {id:'dc9',name:'Taki Kenmochi',     born:null, died:null, epitaph:"Here I lie. I wanted it all, but I lost everything.",                tag:'CITIZEN',   drinks:0},
+  {id:'dca',name:'Tucker Albach',     born:null, died:null, epitaph:"She cruised through life like a battleship and never swerved from her path.", tag:'MERC',drinks:0},
+  {id:'dcb',name:'V',                 born:null, died:null, epitaph:"Dreamer.",                                                             tag:'MERC',      drinks:0},
+  {id:'dcc',name:'Vic Vega',          born:null, died:null, epitaph:"As vicious as they come.",                                            tag:'MERC',      drinks:0},
+  // ── Phantom Liberty ──
+  {id:'dcd',name:'Miłogost Reczek',   born:null, died:null, epitaph:"His voice will never fall silent.",                                   tag:'CITIZEN',   drinks:0},
+];
+const OFF_WORLD=[
+  {id:'o1',name:'Roy Batty', born:2016,died:2019,epitaph:"All these moments will be lost in time, like tears in rain.", tag:'CITIZEN',   drinks:0},
+  {id:'o2',name:'Syd Mead',  born:1933,died:2019,epitaph:"Creator of worlds.",                                          tag:'OFF-WORLD', drinks:0},
+  {id:'o3',name:'Nick Ford', born:1992,died:2020,epitaph:"Beloved friend, brother, and a good man. He was taken too soon.", tag:'OFF-WORLD', drinks:0},
+];
+
+/* ══════════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════════ */
+let lang = 'KO';
+let niches = [];
+let drankIds = new Set();
+let currentFilter = 'ALL';
+let selectedNiche = null;
+let shareMenuOpen = false;
+let saving = false;
+let searchQuery = '';
+
+/* ══════════════════════════════════════════════════════════
+   STORAGE
+══════════════════════════════════════════════════════════ */
+function storageGet(key){try{const v=localStorage.getItem(key);return v?{value:v}:null;}catch{return null;}}
+function storageSet(key,val){try{localStorage.setItem(key,val);}catch{}}
+
+function loadData(){
+  const stored=storageGet(STORAGE_KEY);
+  const user=stored?.value?JSON.parse(stored.value):[];
+  niches=[...IN_GAME,...OFF_WORLD,...user];
+  // merge saved drinks into default niches
+  const savedDrinks=storageGet('cp2077-drinks');
+  if(savedDrinks?.value){
+    const dm=JSON.parse(savedDrinks.value);
+    niches.forEach(n=>{if(dm[n.id]!=null)n.drinks=dm[n.id];});
+  }
+  const drank=storageGet(DRANK_KEY);
+  if(drank?.value)drankIds=new Set(JSON.parse(drank.value));
+}
+
+function saveDrinks(){
+  const dm={};niches.forEach(n=>{if(n.drinks)dm[n.id]=n.drinks;});
+  storageSet('cp2077-drinks',JSON.stringify(dm));
+}
+
+/* ══════════════════════════════════════════════════════════
+   LANG
+══════════════════════════════════════════════════════════ */
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['KO','EN','JA'][i]===l);
+  });
+  renderHeader();renderFilters();renderGrid();
+  if(selectedNiche)openDetail(selectedNiche);
+}
+function t(){return I18N[lang];}
+
+/* ══════════════════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════════════════ */
+function renderHeader(){
+  const tx=t();
+  document.getElementById('hdr-subtitle').textContent=tx.subtitle;
+  document.getElementById('hdr-quote').textContent=tx.quote;
+  document.getElementById('hdr-count').textContent=tx.niches_count(niches.length);
+  document.getElementById('hdr-warning').textContent=tx.warning;
+  document.getElementById('btn-register').textContent=tx.register;
+  const si=document.getElementById('search-input');
+  if(si) si.placeholder={'KO':'이름, 유언 검색...','EN':'Search name, epitaph...','JA':'名前・辞世を検索...'}[lang]||'Search...';
+  document.getElementById('footer-text').innerHTML=`${tx.footer1}<br><span style="font-size:8px;letter-spacing:2px">${tx.footer2}</span>`;
+}
+
+/* ══════════════════════════════════════════════════════════
+   FILTERS
+══════════════════════════════════════════════════════════ */
+function getFiltered(){
+  let list;
+  if(currentFilter==='IN_GAME') list=niches.filter(n=>n.tag!=='OFF-WORLD'&&!n.id.startsWith('u-'));
+  else if(currentFilter==='OFF_WORLD') list=niches.filter(n=>n.tag==='OFF-WORLD');
+  else if(currentFilter==='USER') list=niches.filter(n=>n.id.startsWith('u-'));
+  else list=niches;
+  if(!searchQuery) return list;
+  const q=searchQuery.toLowerCase();
+  return list.filter(n=>
+    n.name.toLowerCase().includes(q)||
+    n.epitaph.toLowerCase().includes(q)||
+    n.tag.toLowerCase().includes(q)
+  );
+}
+
+function renderFilters(){
+  const tx=t();
+  const tabs=[
+    {key:'ALL',   label:tx.filter_all,      count:niches.length,                                                          color:'#c0c0d0'},
+    {key:'IN_GAME',label:tx.filter_ingame,  count:niches.filter(n=>n.tag!=='OFF-WORLD'&&!n.id.startsWith('u-')).length,  color:'#00fff7'},
+    {key:'OFF_WORLD',label:tx.filter_offworld,count:niches.filter(n=>n.tag==='OFF-WORLD').length,                         color:'#a888d8'},
+    {key:'USER',  label:tx.filter_user,     count:niches.filter(n=>n.id.startsWith('u-')).length,                         color:'#c8a84a'},
+  ];
+  const container=document.getElementById('filter-tabs');
+  container.innerHTML=tabs.map(tb=>`
+    <button class="filter-tab${currentFilter===tb.key?' active':''}"
+      style="${currentFilter===tb.key?`border-color:${tb.color};color:${tb.color};background:${tb.color}08;box-shadow:0 0 10px ${tb.color}33`:''}"
+      onclick="setFilter('${tb.key}')">
+      ${tb.label} <span style="font-size:9px;opacity:.55">[${tb.count}]</span>
+    </button>`).join('');
+  const vl=document.getElementById('viewing-label');
+  if(currentFilter==='ALL'){vl.style.display='none';}
+  else{
+    const found=tabs.find(tb=>tb.key===currentFilter);
+    vl.textContent=tx.viewing(found?.label,getFiltered().length);
+    vl.style.display='block';
+  }
+}
+
+function setFilter(f){currentFilter=f;clearSearch();renderFilters();renderGrid();}
+
+/* ══════════════════════════════════════════════════════════
+   DATE HELPER
+══════════════════════════════════════════════════════════ */
+function dateLine(n){
+  if(n.born==null&&n.died==null)return'— — —';
+  const b=n.born??'????';const d=n.died??'????';
+  let s=`${b} — ${d}`;
+  if(n.born!=null&&n.died!=null){
+    const age=n.died-n.born;
+    s+=` (${age}${lang==='JA'?'歳':lang==='EN'?'y':'세'})`;
+  }
+  return s;
+}
+function ageLine(n){
+  if(n.born==null||n.died==null)return'';
+  return t().aged(n.died-n.born);
+}
+
+/* ══════════════════════════════════════════════════════════
+   GRID
+══════════════════════════════════════════════════════════ */
+function renderGrid(){
+  const tx=t();
+  const filtered=getFiltered();
+  const grid=document.getElementById('wall-grid');
+  // 검색 결과 수 표시
+  const rc=document.getElementById('search-result-count');
+  if(searchQuery){
+    rc.style.display='block';
+    const label={'KO':'개 결과','EN':' results','JA':'件の結果'}[lang];
+    rc.textContent=`▸ "${searchQuery}" — ${filtered.length}${label}`;
+  }else{rc.style.display='none';}
+  if(filtered.length===0){
+    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1">${tx.empty}</div>`;
+    return;
+  }
+  grid.innerHTML=filtered.map((n,i)=>{
+    const tc=TAG_COLORS[n.tag]||'#8a8a9a';
+    const isOff=n.tag==='OFF-WORLD';
+    return`<div class="niche${isOff?' off-world':''}" onclick="openDetail(niches.find(x=>x.id==='${n.id}'))">
+      <div class="niche-idx">#${String(i+1).padStart(3,'0')}</div>
+      <div class="niche-tag" style="color:${tc}">▪ ${n.tag}</div>
+      <div class="niche-name">${searchQuery?n.name.replace(new RegExp('('+searchQuery.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark style="background:#00fff722;color:#00fff7;border-radius:2px">$1</mark>'):n.name}</div>
+      <div class="niche-dates" style="color:${n.born==null&&n.died==null?'#28283a':'#555568'}">${dateLine(n)}</div>
+      <div class="niche-divider"></div>
+      ${n.drinks>0?`<div class="niche-drinks">🍻 ${n.drinks.toLocaleString()}</div>`:''}
+      <div class="niche-epitaph">"${n.epitaph}"</div>
+      <div class="niche-view" style="color:${isOff?'#a888d8':'#00b8b2'}">VIEW ›</div>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════════════════
+   DETAIL MODAL
+══════════════════════════════════════════════════════════ */
+function accentColor(n){return n.tag==='OFF-WORLD'?'#a888d8':'#c8a84a';}
+
+function openDetail(n){
+  selectedNiche=n;
+  const tx=t();
+  const ac=accentColor(n);
+  const tc=TAG_COLORS[n.tag]||'#8a8a9a';
+  ['dc-tl','dc-tr','dc-bl','dc-br'].forEach(id=>document.getElementById(id).style.borderColor=ac+'88');
+  document.getElementById('detail-topbar').style.background=`linear-gradient(90deg,transparent,${ac},transparent)`;
+  document.getElementById('detail-tag').style.color=tc;
+  document.getElementById('detail-tag').textContent=`▪ ${n.tag}`;
+  document.getElementById('detail-name').style.color=ac;
+  document.getElementById('detail-name').style.textShadow=`0 0 14px ${ac}55`;
+  document.getElementById('detail-name').textContent=n.name;
+  document.getElementById('detail-dates').textContent=dateLine(n);
+  const age=ageLine(n);
+  document.getElementById('detail-age').textContent=age;
+  document.getElementById('detail-age').style.marginBottom=age?'22px':'22px';
+  ['detail-div-l','detail-div-r'].forEach(id=>{
+    document.getElementById(id).style.background=`linear-gradient(90deg,${id.includes('-l')?'transparent,':''}${ac}55${id.includes('-r')?',transparent':''})`;
+  });
+  document.getElementById('detail-div-star').style.color=ac;
+  // tribute
+  const tb=document.getElementById('tribute-box');
+  if(n.drinks>0){
+    tb.style.display='block';
+    tb.style.background=`${ac}0d`;
+    tb.style.border=`1px solid ${ac}33`;
+    const tl=document.getElementById('tribute-label');
+    tl.textContent=tx.tributes;tl.style.color=ac;tl.style.background='#0d0d18';
+    document.getElementById('tribute-count').textContent=n.drinks.toLocaleString();
+    document.getElementById('tribute-text').textContent=`gave a toast to ${n.name}`;
+  }else{tb.style.display='none';}
+  document.getElementById('epitaph-label').textContent=tx.last_words;
+  document.getElementById('detail-epitaph').textContent=`"${n.epitaph}"`;
+  // drink slot
+  const ds=document.getElementById('drink-slot');
+  if(drankIds.has(n.id)){
+    ds.className='btn-drank';ds.textContent=tx.already_drank;
+  }else{
+    ds.className='';
+    ds.innerHTML=`<button class="btn-action btn-drink" onclick="handleDrink()">${tx.drink_btn}</button>`;
+  }
+  document.getElementById('share-btn-label').textContent=tx.share_btn;
+  document.getElementById('share-via-label').textContent=`▸ ${tx.share_via}`;
+  document.getElementById('share-x-label').textContent=tx.share_x;
+  document.getElementById('share-copy-label').textContent=tx.share_copy;
+  document.getElementById('share-link-label').textContent=tx.share_link;
+  document.getElementById('share-save-label').textContent=saving?tx.saving:tx.share_save;
+  document.getElementById('share-dropdown').style.display='none';
+  document.getElementById('share-feedback').style.display='none';
+  shareMenuOpen=false;
+  // show
+  document.getElementById('detail-modal').style.display='grid';
+  lockBody();
+}
+
+function closeDetail(){
+  selectedNiche=null;shareMenuOpen=false;
+  document.getElementById('detail-modal').style.display='none';
+  document.getElementById('share-dropdown').style.display='none';
+  unlockBody();
+}
+
+function handleOverlayClick(e){
+  if(shareMenuOpen){closeShareMenu();return;}
+  closeDetail();
+}
+
+function lockBody(){
+  const sb=window.innerWidth-document.documentElement.clientWidth;
+  document.body.style.overflow='hidden';
+  if(sb>0)document.body.style.paddingRight=sb+'px';
+}
+function unlockBody(){
+  document.body.style.overflow='';
+  document.body.style.paddingRight='';
+}
+
+/* ══════════════════════════════════════════════════════════
+   DRINK
+══════════════════════════════════════════════════════════ */
+function handleDrink(){
+  if(!selectedNiche||drankIds.has(selectedNiche.id))return;
+  selectedNiche.drinks=(selectedNiche.drinks||0)+1;
+  drankIds.add(selectedNiche.id);
+  saveDrinks();
+  storageSet(DRANK_KEY,JSON.stringify([...drankIds]));
+  renderGrid();
+  openDetail(selectedNiche);
+}
+
+/* ══════════════════════════════════════════════════════════
+   SHARE MENU
+══════════════════════════════════════════════════════════ */
+function toggleShareMenu(){
+  shareMenuOpen=!shareMenuOpen;
+  document.getElementById('share-dropdown').style.display=shareMenuOpen?'block':'none';
+  const btn=document.getElementById('btn-share-toggle');
+  btn.classList.toggle('open',shareMenuOpen);
+}
+function closeShareMenu(){
+  shareMenuOpen=false;
+  document.getElementById('share-dropdown').style.display='none';
+  document.getElementById('btn-share-toggle').classList.remove('open');
+}
+function showFeedback(msg){
+  const fb=document.getElementById('share-feedback');
+  fb.textContent=msg;fb.style.display='block';
+  setTimeout(()=>{fb.style.display='none';closeShareMenu();},2000);
+}
+function doShareX(){
+  if(!selectedNiche)return;
+  const tx=t();
+  const url=window.location.href;
+  const text=`${tx.share_text(selectedNiche.name,selectedNiche.epitaph,selectedNiche.drinks||0)}\n${url}`;
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`,'_blank');
+  closeShareMenu();
+}
+function doCopyText(){
+  if(!selectedNiche)return;
+  const tx=t();
+  const text=tx.share_text(selectedNiche.name,selectedNiche.epitaph,selectedNiche.drinks||0);
+  navigator.clipboard.writeText(text).then(()=>showFeedback(tx.copied)).catch(()=>{});
+}
+function doCopyLink(){
+  if(!selectedNiche)return;
+  navigator.clipboard.writeText(window.location.href).then(()=>showFeedback(t().copied)).catch(()=>{});
+}
+async function doSaveImage(){
+  if(!selectedNiche||saving)return;
+  saving=true;
+  document.getElementById('share-save-label').textContent=t().saving;
+  try{
+    if(!window.html2canvas){
+      await new Promise((res,rej)=>{
+        const s=document.createElement('script');
+        s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        s.onload=res;s.onerror=rej;document.head.appendChild(s);
+      });
+    }
+    const n=selectedNiche;
+    const ac=accentColor(n);
+    const tc=TAG_COLORS[n.tag]||'#8a8a9a';
+    const dStr=dateLine(n);
+    const card=document.createElement('div');
+    card.style.cssText='position:fixed;top:-9999px;left:-9999px;width:400px;background:linear-gradient(150deg,#1a1a28 0%,#0d0d18 100%);padding:40px 32px;font-family:Arial,sans-serif;border:2px solid #1e1e30;';
+    const drinksLine=n.drinks>0?(lang==='KO'?`${n.drinks.toLocaleString()}명이 들이켰습니다`:lang==='JA'?`${n.drinks.toLocaleString()}人が杯を掲げた`:`${n.drinks.toLocaleString()} gave a toast to ${n.name}`):'';
+    card.innerHTML=`
+      <div style="text-align:center;font-size:9px;color:#28283a;letter-spacing:5px;margin-bottom:6px;font-family:Arial">NORTH OAK COLUMBARIUM</div>
+      <div style="height:1px;background:linear-gradient(90deg,transparent,${ac},transparent);margin-bottom:20px"></div>
+      <div style="text-align:center;font-size:9px;color:${tc};letter-spacing:4px;margin-bottom:10px;font-family:Arial">▪ ${n.tag}</div>
+      <div style="text-align:center;font-size:22px;font-weight:bold;color:${ac};letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;font-family:Arial">${n.name}</div>
+      <div style="text-align:center;font-size:11px;color:#555568;letter-spacing:4px;margin-bottom:20px;font-family:Arial">${dStr}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px">
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,${ac}55)"></div>
+        <span style="color:${ac};font-size:10px">✦</span>
+        <div style="flex:1;height:1px;background:linear-gradient(90deg,${ac}55,transparent)"></div>
+      </div>
+      ${n.drinks>0?`
+      <div style="text-align:center;padding:12px 20px;margin-bottom:16px;background:${ac}0d;border:1px solid ${ac}33;position:relative">
+        <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#0d0d18;padding:0 8px;font-size:8px;color:#28283a;letter-spacing:3px;font-family:Arial;white-space:nowrap">${lang==='KO'?'추모 술잔':lang==='JA'?'追悼の杯':'TRIBUTES'}</div>
+        <div style="font-size:12px;color:#c0c0d0;letter-spacing:1px;font-family:Arial">🍻 ${drinksLine}</div>
+      </div>`:''}
+      <div style="background:#06060a;border:1px solid #1e1e30;padding:20px;margin-bottom:20px;position:relative">
+        <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#06060a;padding:0 8px;font-size:8px;color:#28283a;letter-spacing:3px;font-family:Arial;white-space:nowrap">${lang==='KO'?'마지막 말':lang==='JA'?'最後の言葉':'LAST WORDS'}</div>
+        <div style="font-size:14px;color:#c0c0d0;font-style:italic;text-align:center;line-height:1.9;font-family:Georgia,serif">"${n.epitaph}"</div>
+      </div>
+      <div style="height:1px;background:linear-gradient(90deg,transparent,${ac},transparent);margin-bottom:10px"></div>
+      <div style="text-align:center;font-size:9px;color:#28283a;letter-spacing:4px;font-family:Arial">— NIGHT CITY NEVER FORGETS —</div>`;
+    document.body.appendChild(card);
+    const canvas=await window.html2canvas(card,{backgroundColor:'#0d0d18',scale:2,useCORS:true,logging:false});
+    document.body.removeChild(card);
+    canvas.toBlob(blob=>{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;a.download=`columbarium-${n.name.replace(/[^a-zA-Z0-9가-힣]/g,'_')}.png`;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      setTimeout(()=>URL.revokeObjectURL(url),3000);
+      saving=false;
+      document.getElementById('share-save-label').textContent=t().share_save;
+      showFeedback(t().saved);
+    },'image/png');
+  }catch(e){
+    console.error(e);saving=false;
+    document.getElementById('share-save-label').textContent=t().share_save;
+    closeShareMenu();
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   FORM
+══════════════════════════════════════════════════════════ */
+let formSubmitted=false;
+function openForm(){
+  formSubmitted=false;renderForm();
+  document.getElementById('form-modal').style.display='grid';
+  lockBody();
+}
+function closeForm(){
+  document.getElementById('form-modal').style.display='none';
+  unlockBody();
+}
+function renderForm(errors={}){
+  const tx=t();
+  if(formSubmitted){
+    document.getElementById('form-content').innerHTML=`
+      <div class="success">
+        <svg class="candle-svg success-icon" width="20" height="36" viewBox="0 0 24 44" fill="none">
+          <ellipse cx="12" cy="9" rx="5" ry="6" fill="rgba(200,168,74,0.10)"/>
+          <path d="M12 3 C10.5 5.5 9.5 8 11 11 C11.5 12 12.5 12 13 11 C14.5 8 13.5 5.5 12 3Z" fill="#d4a030" opacity="0.9"/>
+          <path d="M12 5 C11.2 7 10.8 9.5 12 11 C12.3 11.5 12.7 11 13 10 C13.8 8 13 6 12 5Z" fill="#fff0b0" opacity="0.55"/>
+          <line x1="12" y1="12" x2="12" y2="14" stroke="#444" stroke-width="0.8"/>
+          <rect x="8" y="14" width="8" height="22" rx="0.5" fill="#1e1a12"/>
+        </svg>
+        <div class="success-title">${tx.registered_title}</div>
+        <div class="success-sub">${tx.registered_sub}</div>
+      </div>`;
+    return;
+  }
+  document.getElementById('form-content').innerHTML=`
+    <div class="form-title">${tx.modal_title}</div>
+    <div class="form-sub">${tx.modal_sub}</div>
+    <div class="form-group">
+      <label class="form-label">${tx.label_name}</label>
+      <input class="form-input" id="f-name" placeholder="${tx.ph_name}" maxlength="50">
+      ${errors.name?`<div class="form-err">⚠ ${errors.name}</div>`:''}
+    </div>
+    <div class="form-row">
+      <div>
+        <label class="form-label">${tx.label_born}</label>
+        <input class="form-input" id="f-born" type="number" placeholder="${tx.ph_born}" min="1900" max="2200">
+        ${errors.born?`<div class="form-err">⚠ ${errors.born}</div>`:''}
+      </div>
+      <div>
+        <label class="form-label">${tx.label_died}</label>
+        <input class="form-input" id="f-died" type="number" placeholder="${tx.ph_died}" min="1900" max="2200">
+        ${errors.died?`<div class="form-err">⚠ ${errors.died}</div>`:''}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">${tx.label_epitaph}</label>
+      <textarea class="form-input" id="f-epitaph" rows="4" placeholder="${tx.ph_epitaph}" maxlength="200" style="resize:none" oninput="document.getElementById('f-charcount').textContent=this.value.length+'/200'"></textarea>
+      <div style="display:flex;justify-content:space-between;margin-top:4px">
+        ${errors.epitaph?`<div class="form-err">⚠ ${errors.epitaph}</div>`:'<div></div>'}
+        <div class="form-char" id="f-charcount">0/200</div>
+      </div>
+    </div>
+    <div class="form-hint">${tx.hint}</div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-form btn-cancel" onclick="closeForm()">${tx.cancel}</button>
+      <button class="btn-form btn-engrave" style="flex:2" onclick="submitForm()">${tx.engrave}</button>
+    </div>`;
+}
+function submitForm(){
+  const tx=t();
+  const name=document.getElementById('f-name').value.trim();
+  const bornRaw=document.getElementById('f-born').value;
+  const diedRaw=document.getElementById('f-died').value;
+  const epitaph=document.getElementById('f-epitaph').value.trim();
+  const born=bornRaw===''?null:Number(bornRaw);
+  const died=diedRaw===''?null:Number(diedRaw);
+  const errors={};
+  if(!name)errors.name=tx.err_name;
+  if(bornRaw!==''&&(isNaN(born)||born<1900||born>2200))errors.born=tx.err_born;
+  if(diedRaw!==''&&(isNaN(died)||died<1900||died>2200))errors.died=tx.err_died;
+  if(born!=null&&died!=null&&born>=died)errors.died=tx.err_died2;
+  if(!epitaph)errors.epitaph=tx.err_epitaph;
+  if(Object.keys(errors).length){renderForm(errors);return;}
+  const entry={id:`u-${Date.now()}`,name,born,died,epitaph,tag:'CITIZEN',drinks:0};
+  niches.push(entry);
+  const userEntries=niches.filter(n=>n.id.startsWith('u-'));
+  storageSet(STORAGE_KEY,JSON.stringify(userEntries));
+  renderHeader();renderFilters();renderGrid();
+  formSubmitted=true;renderForm();
+  setTimeout(closeForm,2600);
+}
+
+/* ══════════════════════════════════════════════════════════
+   AMBIENT FLICKER
+══════════════════════════════════════════════════════════ */
+function handleSearch(val){
+  searchQuery=val.trim();
+  document.getElementById('search-clear').style.display=searchQuery?'block':'none';
+  renderGrid();
+}
+function clearSearch(){
+  searchQuery='';
+  document.getElementById('search-input').value='';
+  document.getElementById('search-clear').style.display='none';
+  renderGrid();
+}
+
+function startFlicker(){
+  function flick(){
+    document.body.style.filter='brightness(0.88)';
+    setTimeout(()=>{document.body.style.filter='';},90+Math.random()*110);
+    setTimeout(flick,7000+Math.random()*7000);
+  }
+  setTimeout(flick,7000+Math.random()*7000);
+}
+
+/* ══════════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  loadData();
+  renderHeader();
+  renderFilters();
+  renderGrid();
+  startFlicker();
+  // 맨 위로 버튼 표시/숨김
+  const scrollBtn=document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll',()=>{
+    scrollBtn.classList.toggle('visible',window.scrollY>300);
+  });
+});
+</script>
+</body>
+</html>
